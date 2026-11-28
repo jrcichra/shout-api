@@ -1,3 +1,5 @@
+export const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#2563eb"/><path d="M8 13v6h3l7 5V8l-7 5zm13 .5a4 4 0 0 1 0 5M23.5 11a7.5 7.5 0 0 1 0 10" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+
 const CSS = `
 :root{color-scheme:light dark;--bg:#f5f6f8;--card:#fff;--fg:#14171f;--mut:#667085;--line:#e4e7ec;--acc:#2563eb;--accbg:#eff4ff;--err:#b42318}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1017;--card:#161a23;--fg:#e8ebf2;--mut:#98a2b3;--line:#262c39;--acc:#7aa2ff;--accbg:#1a2338;--err:#f97066}button:not(.ghost){color:#0d1017}}
@@ -39,9 +41,9 @@ $("f").onsubmit=async(e)=>{e.preventDefault();$("go").disabled=true;
 export function page(req: Request): Response {
   const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(12))));
   const host = new URL(req.url).host;
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>shout · short-lived links</title><style>${CSS}</style></head><body><main><div class="card">
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>shout · short-lived links</title><link rel="icon" href="/favicon.ico"><style>${CSS}</style></head><body><main><div class="card">
 <h1>shout</h1><p class="sub">Short-lived links with one easy word. Paste a URL, say the word.</p>
-<form id="f"><input id="u" type="url" required placeholder="https://example.com/a/very/long/link" autofocus aria-label="URL to shorten"><select id="t" aria-label="How long it lasts"><option value="300">5 minutes</option><option value="3600">1 hour</option><option value="86400">1 day</option></select><button id="go">Shorten</button></form>
+<form id="f"><input id="u" type="text" inputmode="url" autocapitalize="off" spellcheck="false" required placeholder="example.com/a/very/long/link" autofocus aria-label="URL to shorten"><select id="t" aria-label="How long it lasts"><option value="300">5 minutes</option><option value="3600">1 hour</option><option value="86400">1 day</option></select><button id="go">Shorten</button></form>
 <div id="out" hidden aria-live="polite"></div>
 <h2>From a terminal</h2>
 <pre>curl -X POST https://${host}/ \\
@@ -54,7 +56,7 @@ curl -X DELETE https://${host}/&lt;word&gt; -H 'authorization: Bearer &lt;delete
   return new Response(html, {
     headers: {
       "content-type": "text/html; charset=utf-8",
-      "content-security-policy": `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; connect-src 'self'; base-uri 'none'; form-action 'none'`,
+      "content-security-policy": `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'`,
     },
   });
 }

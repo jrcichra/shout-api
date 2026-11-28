@@ -1,5 +1,5 @@
 import { randomWord } from "./words";
-import { page } from "./page";
+import { page, ICON } from "./page";
 
 export interface Env {
   SHOUT: KVNamespace;
@@ -25,13 +25,15 @@ async function create(req: Request, env: Env): Promise<Response> {
   const body = (await req.json().catch(() => null)) as { url?: unknown; ttl?: unknown } | null;
   if (!body || typeof body.url !== "string") return json({ error: "JSON body with a url is required" }, 400);
 
+  // "a.com/x" works without typing https://; anything that already has a scheme is checked as-is
+  const typed = body.url.trim();
   let target: URL;
   try {
-    target = new URL(body.url.trim());
+    target = new URL(/^[a-z][a-z0-9+.-]*:/i.test(typed) ? typed : `https://${typed}`);
   } catch {
     return json({ error: "Invalid URL" }, 400);
   }
-  if (!/^https?:$/.test(target.protocol) || body.url.length > MAX_URL) {
+  if (!/^https?:$/.test(target.protocol) || typed.length > MAX_URL) {
     return json({ error: `URL must be http(s) and at most ${MAX_URL} characters` }, 400);
   }
 
@@ -73,6 +75,7 @@ export async function handle(req: Request, env: Env): Promise<Response> {
     if (req.method === "GET" || req.method === "HEAD") return page(req);
     return json({ error: "Method not allowed" }, 405, { allow: "GET, HEAD, POST" });
   }
+  if (pathname === "/favicon.ico") return new Response(ICON, { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" } });
   if (!word) return json({ error: "Not found" }, 404);
 
   if (req.method === "GET" || req.method === "HEAD") {

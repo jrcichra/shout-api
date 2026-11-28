@@ -68,6 +68,26 @@ test("validation", async () => {
   assert.equal((await make(env, { url: "https://x.test", ttl: 86400 })).d.ttl, 86400);
 });
 
+test("bare domains get https://, other schemes are still refused", async () => {
+  const { env } = fakeKV();
+  for (const [typed, want] of [["a.com", "https://a.com/"], ["  example.com/x?y=1 ", "https://example.com/x?y=1"], ["HTTP://x.test", "http://x.test/"]]) {
+    const { d } = await make(env, { url: typed });
+    const r = await handle(new Request(`https://s.test/${d.word}`), env);
+    assert.equal(r.headers.get("location"), want, typed);
+  }
+  for (const u of ["javascript:alert(1)", "ftp://x.test", "data:text/html,hi", "mailto:a@b.test"]) {
+    assert.equal((await handle(post({ url: u }), env)).status, 400, u);
+  }
+});
+
+test("favicon", async () => {
+  const { env } = fakeKV();
+  const r = await handle(new Request("https://s.test/favicon.ico"), env);
+  assert.equal(r.headers.get("content-type"), "image/svg+xml");
+  assert.ok((await r.text()).startsWith("<svg"));
+  assert.ok((await (await handle(new Request("https://s.test/"), env)).text()).includes('rel="icon"'));
+});
+
 test("delete needs the right token", async () => {
   const { env } = fakeKV();
   const { d } = await make(env);
