@@ -1,4 +1,4 @@
-export const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#2563eb"/><path d="M8 13v6h3l7 5V8l-7 5zm13 .5a4 4 0 0 1 0 5M23.5 11a7.5 7.5 0 0 1 0 10" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+export const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#2563eb"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M13.5 18.5l5-5"/><path d="M15 11.5l1.8-1.8a4.2 4.2 0 0 1 6 6L21 17.5"/><path d="M17 20.5l-1.8 1.8a4.2 4.2 0 0 1-6-6L11 14.5"/></g></svg>`;
 
 const CSS = `
 :root{color-scheme:light dark;--bg:#f5f6f8;--card:#fff;--fg:#14171f;--mut:#667085;--line:#e4e7ec;--acc:#2563eb;--accbg:#eff4ff;--err:#b42318}
