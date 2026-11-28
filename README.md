@@ -35,4 +35,4 @@ npx wrangler deploy
 
 ## Deploys
 
-Pushes to `master` deploy automatically (Cloudflare Workers Builds). `npm test` runs in GitHub Actions on every push.
+Pushes to `main` deploy automatically (Cloudflare Workers Builds). `npm test` runs in GitHub Actions on every push.
