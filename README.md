@@ -32,3 +32,7 @@ npm test           # node:test via tsx, in-memory fake KV
 npx wrangler kv namespace create SHOUT   # put the id in wrangler.jsonc
 npx wrangler deploy
 ```
+
+## Deploys
+
+Pushes to `master` deploy automatically (Cloudflare Workers Builds). `npm test` runs in GitHub Actions on every push.
