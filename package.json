@@ -1,39 +1,16 @@
 {
-  "name": "worker-typescript-template",
-  "version": "1.0.0",
-  "description": "Cloudflare worker TypeScript template",
-  "main": "dist/worker.js",
+  "name": "shout-api",
+  "version": "0.0.0",
+  "private": true,
   "scripts": {
-    "build": "webpack",
-    "format": "prettier --write  '*.{json,js}' 'src/**/*.{js,ts}' 'test/**/*.{js,ts}'",
-    "lint": "eslint --max-warnings=0 src && prettier --check '*.{json,js}' 'src/**/*.{js,ts}' 'test/**/*.{js,ts}'",
-    "test": "jest --config jestconfig.json --verbose"
-  },
-  "author": "author",
-  "license": "MIT OR Apache-2.0",
-  "eslintConfig": {
-    "root": true,
-    "extends": [
-      "typescript",
-      "prettier"
-    ]
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "tsx --test test/*.test.ts"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.0.0",
-    "@types/jest": "^30.0.0",
-    "@types/service-worker-mock": "^2.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.0.0",
-    "@typescript-eslint/parser": "^8.0.0",
-    "eslint": "^9.0.0",
-    "eslint-config-prettier": "^10.0.0",
-    "eslint-config-typescript": "^3.0.0",
-    "jest": "^30.0.0",
-    "prettier": "^3.0.0",
-    "service-worker-mock": "^2.0.5",
-    "ts-jest": "^29.0.0",
-    "ts-loader": "^9.2.2",
+    "@cloudflare/workers-types": "^5.20261128.1",
+    "tsx": "^4.23.15",
     "typescript": "^5.0.0",
-    "webpack": "^5.38.1",
-    "webpack-cli": "^6.0.0"
+    "wrangler": "4.169.0"
   }
 }
